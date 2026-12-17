@@ -16,7 +16,7 @@ env:
 jobs:
   validate:
     name: Validate
-    uses: ./.depot/workflows/validate_secrets.yml
+    uses: ./.github/workflows/validate_secrets.yml
     secrets: inherit
 
   identifiers:

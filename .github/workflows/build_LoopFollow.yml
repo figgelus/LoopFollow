@@ -186,7 +186,7 @@ jobs:
   check_certs:
       needs: [check_status]
       name: Check certificates
-      uses: ./.depot/workflows/create_certs.yml
+      uses: ./.github/workflows/create_certs.yml
       secrets: inherit
       if: |
         github.event_name == 'workflow_dispatch' ||
