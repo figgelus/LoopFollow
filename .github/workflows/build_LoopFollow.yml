@@ -209,6 +209,16 @@ jobs:
           submodules: recursive
           ref: ${{ env.TARGET_BRANCH }}
 
+      - name: Set up Ruby 3.4 and Bundler 4.0.12
+        run: |
+          RUBY_PREFIX="$(brew --prefix ruby@3.4)"
+          echo "$RUBY_PREFIX/bin" >> "$GITHUB_PATH"
+          export PATH="$RUBY_PREFIX/bin:$PATH"
+          gem install bundler -v 4.0.12 --no-document
+          echo "$(ruby -e 'puts Gem.bindir')" >> "$GITHUB_PATH"
+          ruby --version
+          bundle --version
+
       # Patch Fastlane Match to not print tables
       - name: Patch Match Tables
         run: |
