@@ -1,3 +1,10 @@
+# Depot CI Migration
+# Source: .github/workflows/add_identifiers.yml
+#
+# Changes made:
+# - Rewrote .github/ path references to .depot/
+# - Changed GitHub runs-on labels to their Depot equivalents
+
 name: 2. Add Identifiers
 run-name: Add Identifiers (${{ github.ref_name }})
 on:
@@ -9,13 +16,13 @@ env:
 jobs:
   validate:
     name: Validate
-    uses: ./.github/workflows/validate_secrets.yml
+    uses: ./.depot/workflows/validate_secrets.yml
     secrets: inherit
 
   identifiers:
     name: Add Identifiers
     needs: validate
-    runs-on: xcode-27
+    runs-on: depot-macos-27 # was: xcode-27. Mapped standard GitHub runner to Depot equivalent.
     steps:
       # Checks-out the repo
       - name: Checkout Repo
